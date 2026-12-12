@@ -16,3 +16,15 @@ if (menu) {
     if (event.matches) menu.open = false;
   });
 }
+
+// Show a dismissible download shortcut only on Android phones.
+const androidDownload = document.querySelector('.android-download');
+if (androidDownload && /Android/i.test(navigator.userAgent) && /Mobile/i.test(navigator.userAgent)) {
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('doxibox-download-dismissed') === '1'; } catch {}
+  if (!dismissed) androidDownload.hidden = false;
+  androidDownload.querySelector('button').addEventListener('click', () => {
+    androidDownload.hidden = true;
+    try { sessionStorage.setItem('doxibox-download-dismissed', '1'); } catch {}
+  });
+}

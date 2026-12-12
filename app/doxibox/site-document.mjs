@@ -1,3 +1,4 @@
+import { marketingHeader, marketingFooter, landingPage, stickyDownload, secondaryPage } from './marketing.mjs';
 import { siteConfig as config, pages } from './site-config.mjs';
 import { features, steps, faqs } from './site-content.mjs';
 import { icon, brandMark } from './site-icons.mjs';
@@ -18,7 +19,7 @@ function logo() {
 }
 
 export function header(page) {
-  const links = Object.entries(pages).map(([key, item]) => `<a href="${item.path}"${page === key ? ' aria-current="page"' : ''}>${key === 'home' ? 'Home' : key === 'faq' ? 'FAQ' : key[0].toUpperCase() + key.slice(1)}</a>`).join('');
+  const links = Object.entries(pages).map(([key, item]) => `<a href="${item.path}"${page === key ? ' aria-current="page"' : ''}>${key === 'home' ? 'Home' : key === 'faq' ? 'FAQ' : key[0].toUpperCase() + key.slice(1)}</a>`).join('') + `<a href="/dmca"${page === 'dmca' ? ' aria-current="page"' : ''}>DMCA</a>`;
   return `<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container nav-bar">${logo()}<nav class="desktop-nav" aria-label="Main navigation">${links}</nav><details class="mobile-menu"><summary aria-label="Toggle navigation"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></summary><nav aria-label="Mobile navigation">${links}</nav></details></div></header>`;
 }
 
@@ -72,11 +73,11 @@ function pageIntro(label, heading, text) {
 }
 
 const content = {
-  home: () => hero() + featureSection() + howItWorks() + benefits() + privacy() + about() + faqSection(true) + contact() + cta(),
-  features: () => pageIntro('A HOME FOR YOUR DIGITAL WORLD', 'A little space.<br><span>So many possibilities.</span>', 'Explore a simpler way to store, organize, access and share your digital files.') + featureSection(true) + howItWorks() + benefits() + privacy() + cta(),
-  about: () => pageIntro('A PRODUCT OF NAVOJA TECHNOLOGIES', 'Your files deserve<br><span>a place to belong.</span>', 'Meet Doxibox. Your files. Your cloud. Your control.') + about(true) + benefits() + privacy() + cta(),
-  faq: () => pageIntro('LET’S MAKE THINGS CLEAR', 'A few things you<br><span>might be wondering.</span>', 'Answers about Doxibox, from your first file to your sharing choices.') + faqSection(true) + contact(),
-  contact: () => pageIntro('DOXIBOX SUPPORT', 'A conversation<br><span>starts here.</span>', 'Product questions, privacy inquiries or a little help along the way. We’re here to listen.') + contact(true) + `<section class="contact-policy container"><h2>Your privacy matters.</h2><p>Learn how Doxibox handles your information and the choices available to you.</p><a class="text-link" href="${config.origin}/policy">Read our Privacy Policy ${icon('arrow')}</a></section>`,
+  home: () => landingPage(),
+  features: () => secondaryPage('features'),
+  about: () => secondaryPage('about'),
+  faq: () => secondaryPage('faq'),
+  contact: () => secondaryPage('contact'),
 };
 
 export function renderSite(page = 'home') {
@@ -84,7 +85,7 @@ export function renderSite(page = 'home') {
   const meta = pages[page];
   const canonical = config.origin + meta.path;
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(meta.title)}</title><meta name="description" content="${escapeHtml(meta.description)}"><meta name="robots" content="index, follow"><meta name="theme-color" content="#101413"><link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Doxibox"><meta property="og:title" content="${escapeHtml(meta.title)}"><meta property="og:description" content="${escapeHtml(meta.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${config.origin}/doxibox/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Doxibox — Your files. Your cloud. Your control."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(meta.title)}"><meta name="twitter:description" content="${escapeHtml(meta.description)}"><meta name="twitter:image" content="${config.origin}/doxibox/social-card.png"><link rel="icon" type="image/svg+xml" href="/doxibox/favicon.svg"><link rel="stylesheet" href="/doxibox/theme.css"><link rel="stylesheet" href="/doxibox/site.css"><script src="/doxibox/site.js" defer></script></head><body>${header(page)}<main id="main" tabindex="-1">${content[page]()}</main>${footer()}</body></html>`;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(meta.title)}</title><meta name="description" content="${escapeHtml(meta.description)}"><meta name="robots" content="index, follow"><meta name="theme-color" content="#101413"><link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Doxibox"><meta property="og:title" content="${escapeHtml(meta.title)}"><meta property="og:description" content="${escapeHtml(meta.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${config.origin}/doxibox/marketing-social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Doxibox — Watch, play and share in one app."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(meta.title)}"><meta name="twitter:description" content="${escapeHtml(meta.description)}"><meta name="twitter:image" content="${config.origin}/doxibox/marketing-social.jpg"><link rel="icon" type="image/svg+xml" href="/doxibox/favicon.svg"><link rel="stylesheet" href="/doxibox/theme.css"><link rel="stylesheet" href="/doxibox/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/doxibox/landing.css"><script src="/doxibox/site.js" defer></script></head><body>${marketingHeader(page)}<main id="main" tabindex="-1">${content[page]()}</main>${marketingFooter()}${stickyDownload()}</body></html>`;
 }
 
 export function siteResponse(page) {

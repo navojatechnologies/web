@@ -145,10 +145,9 @@ test('all marketing routes serve distinct complete documents on the Doxibox host
       assert.ok(document.includes(`href="${termsConfig.canonicalUrl}">Terms and Conditions</a>`));
       assert.ok(!/<form\b|href="(?:#|javascript:|\/login|\/signup|\/terms|\/account-deletion)"/.test(document));
       assert.ok(!document.includes('/_next/'), 'Marketing pages must not load corporate React bundles');
-      if (['home', 'features', 'about'].includes(key)) {
-        assert.ok(document.includes('class="button light" href="/contact">Contact Support'));
-      }
-      assert.ok(!/Coming soon|coming soon|<button\b/.test(document), 'Marketing actions must use working links');
+      assert.ok(document.includes('href="https://play.google.com/store/apps/details?id=com.doxibox"'), 'Download must open Google Play');
+      assert.ok(document.includes('aria-label="Close download bar"'), 'Mobile download bar needs a close button');
+      assert.ok(!/Coming soon|coming soon/.test(document));
       titles.add(document.match(/<title>(.*?)<\/title>/)[1]);
       const ids = [...document.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
       assert.equal(new Set(ids).size, ids.length, 'Element IDs must be unique');
@@ -161,7 +160,7 @@ test('all marketing routes serve distinct complete documents on the Doxibox host
             assert.ok((await (await request(target.pathname)).text()).includes(`id="${target.hash.slice(1)}"`), `Broken cross-page anchor ${href}`);
           }
         } else {
-          assert.ok([siteConfig.companyUrl, `mailto:${siteConfig.supportEmail}`, `mailto:${siteConfig.privacyEmail}`].includes(href), `Unexpected external destination ${href}`);
+          assert.ok([siteConfig.companyUrl, `mailto:${siteConfig.supportEmail}`, `mailto:${siteConfig.privacyEmail}`, 'https://play.google.com/store/apps/details?id=com.doxibox', 'https://fonts.googleapis.com', 'https://fonts.gstatic.com'].includes(href) || href.startsWith('https://fonts.googleapis.com/css2?'), `Unexpected external destination ${href}`);
         }
       }
     }
@@ -184,10 +183,12 @@ test('sitemap, branded assets and native FAQ content are available', async () =>
     assert.ok(response.headers.get('content-type').startsWith(type));
   }
   const faq = await (await request('/faq')).text();
-  assert.equal((faq.match(/class="faq-item"/g) || []).length, 9);
+  assert.equal((faq.match(/<details>/g) || []).length, 6);
   const home = await (await request('/')).text();
-  assert.equal((home.match(/class="feature-card"/g) || []).length, 6);
-  assert.equal((home.match(/class="faq-item"/g) || []).length, 9);
+  assert.equal((home.match(/class="landing-feature"/g) || []).length, 4);
+  assert.equal((home.match(/class="landing-shot"/g) || []).length, 3);
+  assert.ok(home.includes('/doxibox/play-qr.svg'));
+  assert.ok(home.includes('android-download'));
 });
 
 test('Terms export preserves every source line, all 26 sections and all subsections', () => {

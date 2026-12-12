@@ -38,6 +38,12 @@
       "headers": { "Content-Type": "text/html; charset=utf-8" }
     },
     {
+      "src": "^/dmca/?$",
+      "has": [{ "type": "host", "value": "doxibox.navojatech.com" }],
+      "dest": "/doxibox/dmca",
+      "headers": { "Content-Type": "text/html; charset=utf-8" }
+    },
+    {
       "src": "^/policy/?$",
       "has": [{ "type": "host", "value": "doxibox.navojatech.com" }],
       "dest": "/doxibox/policy",
@@ -50,7 +56,12 @@
       "headers": { "Content-Type": "text/html; charset=utf-8" }
     },
     {
-      "src": "^/doxibox/(theme\\.css|policy\\.css|site\\.css|site\\.js|terms\\.css|favicon\\.svg|social-card\\.png)$",
+      "src": "^/doxibox/(theme\\.css|policy\\.css|site\\.css|site\\.js|dmca\\.js|terms\\.css|favicon\\.svg|social-card\\.png)$",
+      "has": [{ "type": "host", "value": "doxibox.navojatech.com" }],
+      "dest": "/doxibox/$1"
+    },
+    {
+      "src": "^/doxibox/(marketing-social\\.jpg|demo/(?:series|spaces|home)\\.jpg|landing\\.css|google-play-badge\\.svg|play-qr\\.svg)$",
       "has": [{ "type": "host", "value": "doxibox.navojatech.com" }],
       "dest": "/doxibox/$1"
     },

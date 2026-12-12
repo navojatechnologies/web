@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 :root {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--ink);
@@ -159,3 +160,19 @@ h1 > span { color: var(--primary); }
   h2, h3 { break-after: avoid; }
   .contact-card { break-inside: avoid; }
 }
+
+/* Legal reading layout: presentation only; document text stays unchanged. */
+@media screen {
+ :root,body{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+ h1,h2,h3,.product-name,.policy-intro h1 em{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+ .product-header{background:#151d19;border-color:#293b30}.product-bar{min-height:84px}
+ .product-name{font-weight:800;letter-spacing:-.04em}.product-tagline{font-size:12px}
+ .policy-intro{background:linear-gradient(125deg,#17372a,#18241d 70%);border-color:#31523d;border-radius:22px;padding:54px;margin-top:38px}
+ .policy-intro h1{font-weight:800;letter-spacing:-.045em}.policy-intro h1 em{font-style:normal;font-weight:800;color:#51d5a6}
+ .policy-intro .hero-description{font-size:16px;line-height:1.7}.date-card{background:#14251b;border-color:#345342;border-radius:14px}
+ .policy-layout{gap:48px}.contents{padding:22px;border:1px solid #2d4737;border-radius:16px;background:#17241b;scrollbar-width:thin}
+ .contents h2{font-size:13px;letter-spacing:.08em}.contents li{font-size:13px;line-height:1.6}.contents li a{display:inline-block;padding:2px 0}.contents li a:focus-visible{outline-offset:2px}
+ .policy-content{font-size:16px;line-height:1.8}.policy-content section{scroll-margin-top:28px}.policy-content h2{font-size:24px;line-height:1.35}.policy-content h3{font-size:18px}
+ .contact-card{background:#17241b;border-color:#31523d;border-radius:18px}.product-footer{font-size:12px}
+}
+@media screen and (max-width:760px){.policy-intro{padding:30px 22px;margin-top:24px}.policy-layout{gap:28px}.contents{position:static;max-height:none;padding:20px}.policy-content h2{font-size:22px}.product-bar{min-height:74px}}

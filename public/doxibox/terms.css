@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 /* Terms-only document layout; uses the existing Doxibox theme and navigation. */
 .terms-hero {
   padding: 72px 0 48px;
@@ -56,3 +57,15 @@
   .terms-content h2, .terms-content h3 { break-after: avoid; }
   .terms-content section { margin-bottom: 20px; padding-bottom: 20px; }
 }
+
+/* Presentation only: the Terms document remains unchanged. */
+@media screen {
+ body,h1,h2,h3,.brand-wordmark{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+ .terms-hero{background:linear-gradient(125deg,#17372a,#141d17 70%);border-color:#31523d;padding:72px 0 54px}
+ .terms-hero h1{font-weight:800;letter-spacing:-.045em}.terms-hero h1 span{color:#51d5a6}
+ .terms-dates{gap:14px;margin-top:30px}.terms-dates>div{min-width:175px;padding:15px 18px;border:1px solid #345342;border-radius:13px;background:#14251b}
+ .terms-contents{border-color:#2d4737;background:#17241b;border-radius:16px;padding:23px}.terms-contents h2{font-size:14px;letter-spacing:.02em}
+ .terms-contents li{font-size:13px;line-height:1.6}.terms-contents li a:focus-visible{outline-offset:2px}
+ .terms-content{line-height:1.8}.terms-content h2{font-size:24px;line-height:1.35}.terms-content section{scroll-margin-top:100px}
+}
+@media screen and (max-width:760px){.terms-hero{padding:48px 0 36px}.terms-dates>div{min-width:0;flex:1}.terms-content h2{font-size:22px}.terms-content section{scroll-margin-top:20px}}
