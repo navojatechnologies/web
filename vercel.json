@@ -8,6 +8,12 @@
       "headers": { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300" }
     },
     {
+      "src": "^/ads\\.txt$",
+      "has": [{ "type": "host", "value": "doxibox.navojatech.com" }],
+      "dest": "/doxibox/ads.txt",
+      "headers": { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300" }
+    },
+    {
       "src": "^/\\.well-known/assetlinks\\.json$",
       "has": [{ "type": "host", "value": "doxibox.navojatech.com" }],
       "dest": "/doxibox/assetlinks.json",
