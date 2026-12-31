@@ -1,7 +1,7 @@
 # Terms and Conditions for Doxibox
 
-Effective Date: 7 November 2026
-Last Updated: 7 November 2026
+Effective Date: 31 December 2026
+Last Updated: 31 December 2026
 
 ## 1. Introduction and Acceptance of Terms
 
@@ -176,6 +176,18 @@ Where supported, users may remove content, modify visibility, or disable sharing
 
 Removing content from Doxibox does not automatically delete copies that other users have previously downloaded, saved, or redistributed.
 
+### 6.6 Sharing live streams in Doxibox
+
+You can submit a link to your own live stream for review. Once approved, your channel can appear in Live TV so other users can watch your stream in Doxibox. Viewers may also see channels and events from broadcasters. Doxibox does not sell channel subscriptions, issue login credentials for streaming services or grant broadcast rights. You may watch only streams you are authorized to access in your location. A listing may change, go offline or become unavailable in your country.
+
+### 6.7 Submitting a Live TV channel
+
+Sign in to submit a channel for review. Provide a publicly shareable HTTPS HLS link (.m3u8), a channel name, a poster and a category. Language is optional. Doxibox stores your submission for review and may publish approved listings in selected countries. The stream URL is sent to viewers’ devices. Never submit passwords, private tokens or personal subscription links.
+
+You must have permission to list the stream, allow playback through Doxibox and use the channel name, poster, logos and broadcast material in every territory where the listing appears. A publicly accessible URL or a personal subscription alone does not establish those rights. Approval by Doxibox does not replace permission from the rights holder.
+
+Do not bypass paywalls, geographic restrictions or digital rights management, or redirect an approved URL to unauthorized material. Remove the channel in the app if your rights expire or the source changes without authorization. We may request evidence of rights, reject submissions, restrict territories, disable listings or terminate accounts for repeated infringement.
+
 ## 7. User-Generated Content and Ownership
 
 Doxibox enables users to upload, store, manage, and share user-generated content.
@@ -334,6 +346,8 @@ We may request additional information before taking action.
 Upon reviewing a valid complaint, we may remove the reported content, disable access, or take other appropriate action.
 
 Repeated or serious infringement may result in account suspension or termination.
+
+For Live TV, use the [copyright notice form](https://doxibox.navojatech.com/dmca) to report a listing, broadcast or poster. Identify the channel, program and broadcast time, including the time zone. We can disable access through Doxibox. Removing a listing does not stop the original broadcast.
 
 ## 13. Child Safety and Reporting of Illegal Content
 

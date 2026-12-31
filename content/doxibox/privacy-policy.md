@@ -1,7 +1,7 @@
 # Privacy Policy for Doxibox
 
-**Effective Date:** 07 November 2026
-**Last Updated:** 07 November 2026
+**Effective Date:** 31 December 2026
+**Last Updated:** 31 December 2026
 
 ## 1. Introduction
 
@@ -216,6 +216,22 @@ We reserve the right to review reports and take appropriate action regarding con
 
 Such action may include removing content, disabling access to sharing links, restricting public channels, suspending accounts, or terminating access to Doxibox.
 
+### 5.5 Publishing and watching live streams
+
+You can sign in and submit a link to your own live stream. Once approved, you can share your stream with other viewers through Live TV in Doxibox. The catalog may also include channels and events from broadcasters.
+
+**When you submit a channel**, we store your account ID, channel name, poster, category, optional language and HTTPS stream URL (.m3u8) on our servers or with our storage providers. We also record review status, country availability and submission and update times. We use this information to review, publish and manage channels and investigate reports.
+
+After approval, viewers in eligible countries can see the listing. Their devices receive the stream URL for playback. Only submit links intended for public use. Keep passwords, personal access tokens and private subscription links out of submissions.
+
+**When you watch**, our service processes the selected channel or event ID and may use your IP address to determine country availability. Your device connects to the server hosting the stream. The server operator and its delivery network may receive your IP address, player or browser identifier, requested URL and connection times. Their privacy policies apply to this information.
+
+Live TV playback is excluded from the app’s Recent Views list. Doxibox and the stream host may still retain service logs and analytics records. You can remove your submitted channel in the app. Clearing app data or uninstalling the app leaves server submissions intact. Sections 12 and 13 explain retention and deletion requests.
+
+### 5.6 Copyright reports
+
+The copyright form opens a draft in your email app. When you send it, we receive your contact details, signature, declarations and report evidence. We use these to assess the complaint, contact you and handle disputes. We may share relevant details with the affected party or authorities when necessary or legally required.
+
 ## 6. How We Use Your Information
 
 We may use collected information for the following purposes:
@@ -275,6 +291,8 @@ https://policies.google.com/privacy
 ## 8. Analytics and Performance Monitoring
 
 We may use analytics and diagnostic services to understand how users interact with Doxibox and to improve platform performance.
+
+Google Analytics for Firebase and Firebase Crashlytics may process app interactions, device and app identifiers, app version, operating system and crash diagnostics. Google Play services and Google AdMob may process device and network information and advertising identifiers, subject to your settings and applicable consent requirements. You can manage your advertising ID in Android settings.
 
 These services may help us understand:
 
@@ -462,6 +480,10 @@ We will review valid complaints and may remove or restrict access to the reporte
 We may also take action against accounts that repeatedly violate intellectual property rights.
 
 Submitting a complaint does not guarantee immediate removal. We may request additional information where necessary.
+
+For a Live TV channel, broadcast or poster, you can also use our copyright form. Include the channel name, program, date, time and time zone if a direct link is unavailable.
+
+https://doxibox.navojatech.com/dmca
 
 ## 16. Privacy Rights and User Choices
 

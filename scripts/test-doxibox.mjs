@@ -74,7 +74,7 @@ test('HTML metadata, emails, anchors and account deletion contact are correct', 
     if (href.startsWith('#')) assert.ok(ids.includes(href.slice(1)), `Broken anchor: ${href}`);
     else assert.ok([
       '/doxibox/theme.css', '/doxibox/policy.css', '/doxibox/favicon.svg', policyConfig.canonicalUrl, policyConfig.companyUrl,
-      'https://policies.google.com/privacy', `mailto:${policyConfig.privacyEmail}`,
+      'https://doxibox.navojatech.com/dmca', 'https://policies.google.com/privacy', `mailto:${policyConfig.privacyEmail}`,
       `mailto:${policyConfig.supportEmail}`, 'data:,',
     ].includes(href), `Unexpected link: ${href}`);
   }
@@ -206,7 +206,7 @@ test('Terms export preserves every source line, all 26 sections and all subsecti
   assert.ok(text.includes('Registered business address — to be provided'));
   assert.ok(!/JB Vanani|Platinum Heights|<form\b|account-deletion|mailto\\:/.test(termsHtml));
   assert.ok(text.includes('Doxibox is a product of Navoja Technologies.'));
-  assert.equal((termsHtml.match(/7 November 2026/g) || []).length, 2);
+  assert.equal((termsHtml.match(/31 December 2026/g) || []).length, 2);
 });
 
 test('Terms SEO, heading hierarchy, section navigation and destinations are correct', async () => {
@@ -272,4 +272,33 @@ test('only Doxibox file and drama share URLs redirect browsers to Play Store', a
   }
   const corporate = await request(`/${id}`, 'navojatech.com');
   assert.notEqual(corporate.status, 302);
+});
+
+test('Live TV reports work without a share URL and preserve notice details in the email draft', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const page = await request('/dmca');
+  assert.equal(page.status, 200);
+  const markup = await page.text();
+  assert.match(markup, /<textarea[^>]*name="reportedUrls"[^>]*required/);
+  assert.doesNotMatch(markup, /Report a file, shared link|Reporting Live TV|For Live TV, include|live-hint/);
+  assert.match(markup, /<label for="reported-urls">Doxibox link or Live TV listing<\/label>/);
+  const fields = { name: 'A. Owner', signature: 'A. Owner', relationship: 'owner',
+    reportedUrls: 'Channel A & B, Evening Live, 31 Dec 2026, 19:30 IST, India',
+    phone: '+91 0000000000', address: 'Office #2', work: 'Evening Live' };
+  for (const key of Object.keys(fields)) assert.ok(markup.includes('name="' + key + '"'));
+  const window = { location: {} };
+  let submit;
+  const form = { reportValidity: () => true, addEventListener: (_, handler) => { submit = handler; } };
+  const script = await request('/doxibox/dmca.js');
+  assert.equal(script.status, 200);
+  runInNewContext(await script.text(), { window, document: { getElementById: () => form },
+    FormData: class { get(key) { return fields[key]; } } });
+  submit({ preventDefault() {} });
+  const draft = new URL(window.location.href);
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.pathname, 'doxibox@navojatech.com');
+  const body = draft.searchParams.get('body');
+  for (const key of ['reportedUrls', 'phone', 'address', 'work']) assert.ok(body.includes(fields[key]));
+  assert.match(body, /under penalty of perjury/);
+  assert.match(body, /Electronic signature: A. Owner/);
 });
